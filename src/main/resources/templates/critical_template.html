@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${subject}">Critical Alert</title>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #fff5f5;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        width: 600px;
+        margin: 30px auto;
+        border: 1px solid #f5c2c7;
+        border-radius: 10px;
+        background-color: #fff;
+        box-shadow: 0 0 5px #f8d7da;
+    }
+    .header {
+        background-color: #dc3545;
+        color: white;
+        padding: 16px;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    .content {
+        padding: 20px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .footer {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 12px;
+        text-align: center;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+        font-size: 13px;
+    }
+    .signature {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #444;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header" th:text="${subject}">Critical Alert 🚨</div>
+
+  <div class="content">
+    <p>Hello team,</p>
+    <p th:text="${body}">System failure detected in module X.</p>
+
+    <div class="signature">
+      <p>Thanks & Regards,</p>
+      <p><b>Himanshu Sharma</b><br/>Delhi, India</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    ⚠️ This is a critical system alert. Please do not reply to this email. (noreply@company.com)
+  </div>
+</div>
+</body>
+</html>

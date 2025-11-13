@@ -1,12 +1,14 @@
 package com.himanshu.notification.model;
 
-import java.util.List;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Map;
 
 public record NotificationRequestDTO(
+        @JsonProperty("channelType")
         ChannelType channelType,
+        @JsonProperty("templateType")
         TemplateType templateType,
-        List<String> recipients,
+        @JsonProperty("data")
         Map<String,Object> data
 ) {
 }

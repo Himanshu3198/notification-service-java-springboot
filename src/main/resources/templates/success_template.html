@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${subject}">Success Notification</title>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f6ffed;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        width: 600px;
+        margin: 30px auto;
+        border: 1px solid #d1e7dd;
+        border-radius: 10px;
+        background-color: #ffffff;
+        box-shadow: 0 0 5px #d1e7dd;
+    }
+    .header {
+        background-color: #198754;
+        color: white;
+        padding: 16px;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    .content {
+        padding: 20px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .footer {
+        background-color: #d1e7dd;
+        color: #0f5132;
+        padding: 12px;
+        text-align: center;
+        border-bottom-left-radius: 10px;
+        border-bottom-right-radius: 10px;
+        font-size: 13px;
+    }
+    .signature {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #444;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header" th:text="${subject}">Success ✅</div>
+
+  <div class="content">
+    <p>Hello team,</p>
+    <p th:text="${body}">Operation completed successfully.</p>
+
+    <div class="signature">
+      <p>Thanks & Regards,</p>
+      <p><b>Himanshu Sharma</b><br/>Delhi, India</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    ✅ This is an automated success notification. Please do not reply. (noreply@company.com)
+  </div>
+</div>
+</body>
+</html>

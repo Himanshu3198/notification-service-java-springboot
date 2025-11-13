@@ -5,21 +5,19 @@ import com.himanshu.notification.channel.NotificationChannel;
 import com.himanshu.notification.model.ChannelType;
 import org.springframework.stereotype.Component;
 
-import java.util.HashMap;
-import java.util.List;
+import java.util.EnumMap;
 import java.util.Map;
 
 @Component
 public class NotificationChannelFactory {
 
-    private  final Map<ChannelType, NotificationChannel> channelMap = new HashMap<>();
+    private final Map<ChannelType, NotificationChannel> channelMap = new EnumMap<>(ChannelType.class);
 
-    public NotificationChannelFactory(List<NotificationChannel> channels){
-           channels.forEach(channel->{
-               if (channel instanceof EmailNotificationChannelImpl) channelMap.put(ChannelType.EMAIL,channel);
-           });
+    public NotificationChannelFactory(EmailNotificationChannelImpl emailChannel) {
+        channelMap.put(ChannelType.EMAIL, emailChannel);
     }
-    public NotificationChannel getChannel(ChannelType channelType){
+
+    public NotificationChannel getChannel(ChannelType channelType) {
         return channelMap.get(channelType);
     }
 }
