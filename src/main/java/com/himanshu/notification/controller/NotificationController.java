@@ -23,4 +23,5 @@ public class NotificationController {
         service.sendNotification(request);
         return ResponseEntity.ok("Notification sent successfully!");
     }
+
 }

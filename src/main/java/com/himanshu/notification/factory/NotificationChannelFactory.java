@@ -19,7 +19,6 @@ public class NotificationChannelFactory {
                if (channel instanceof EmailNotificationChannelImpl) channelMap.put(ChannelType.EMAIL,channel);
            });
     }
-
     public NotificationChannel getChannel(ChannelType channelType){
         return channelMap.get(channelType);
     }

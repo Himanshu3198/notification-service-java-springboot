@@ -6,5 +6,6 @@ public class EmailNotificationChannelImpl implements NotificationChannel {
     @Override
     public void sendNotification(NotificationRequestDTO notificationRequestDTO) {
 
+
     }
 }

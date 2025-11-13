@@ -4,5 +4,6 @@ public enum ChannelType {
     EMAIL,
     WEBHOOK,
     SYMPHONY,
-    SLACK
+    SLACK,
+    SMS
 }
