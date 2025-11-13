@@ -1,3 +1,4 @@
+payload:
 {
 "channelType": "EMAIL",
 "templateType": "CRITICAL",
