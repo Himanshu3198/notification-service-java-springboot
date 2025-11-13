@@ -11,6 +11,7 @@
         margin: 0;
         padding: 0;
     }
+
     .container {
         width: 600px;
         margin: 30px auto;
@@ -18,54 +19,132 @@
         border-radius: 10px;
         background-color: #fff;
         box-shadow: 0 0 5px #f8d7da;
+        overflow: hidden;
     }
-    .header {
-        background-color: #dc3545;
+
+    /* Header */
+    .wf-header {
+        background-color: #c40c0c;
         color: white;
-        padding: 16px;
+        padding: 16px 30px;
+        font-size: 24px;
+        font-weight: bold;
+        border-bottom: 4px solid #ffcc00;
+        letter-spacing: 1px;
         border-top-left-radius: 10px;
         border-top-right-radius: 10px;
-        font-size: 18px;
-        font-weight: bold;
     }
+
     .content {
         padding: 20px;
         font-size: 15px;
         line-height: 1.6;
     }
-    .footer {
+
+    /* Table Styling */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    th, td {
+        border: 1px solid #f1b0b7;
+        padding: 8px 10px;
+        text-align: left;
+    }
+
+    th {
         background-color: #f8d7da;
         color: #721c24;
-        padding: 12px;
-        text-align: center;
-        border-bottom-left-radius: 10px;
-        border-bottom-right-radius: 10px;
-        font-size: 13px;
     }
-    .signature {
+
+    td {
+        background-color: #fff;
+    }
+
+    /* Optional Image */
+    .image-container {
         margin-top: 20px;
+        text-align: center;
+    }
+
+    .image-container img {
+        max-width: 100%;
+        border-radius: 8px;
+        border: 1px solid #f5c2c7;
+    }
+
+    /* Attachment Notice */
+    .attachment {
+        margin-top: 15px;
+        padding: 10px;
+        background-color: #fff3cd;
+        border: 1px dashed #ffecb5;
+        border-radius: 6px;
+        font-size: 13px;
+        color: #856404;
+    }
+
+    /* Footer */
+    .footer {
+        background-color: #f7f5f2;
+        color: #333;
+        padding: 15px 20px;
         font-size: 14px;
-        color: #444;
+        line-height: 1.6;
+        border-top: 1px solid #e0dfdc;
     }
   </style>
 </head>
 <body>
 <div class="container">
-  <div class="header" th:text="${subject}">Critical Alert 🚨</div>
+
+  <div class="wf-header">
+    DUMMY EMAIL SERVICE
+  </div>
 
   <div class="content">
+    <h3 th:text="${subject}">Critical Alert 🚨</h3>
     <p>Hello team,</p>
     <p th:text="${body}">System failure detected in module X.</p>
 
-    <div class="signature">
-      <p>Thanks & Regards,</p>
-      <p><b>Himanshu Sharma</b><br/>Delhi, India</p>
+    <!-- Optional Dynamic Table -->
+    <div th:if="${tableData}">
+      <table>
+        <thead>
+        <tr>
+          <th th:each="header : ${tableHeaders}" th:text="${header}">Header</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="row : ${tableData}">
+          <td th:each="cell : ${row}" th:text="${cell}">Value</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Optional Image -->
+    <div class="image-container" th:if="${imageUrl}">
+      <img th:src="${imageUrl}" alt="Report Screenshot"/>
+    </div>
+
+    <!-- Optional Attachment Section -->
+    <div class="attachment" th:if="${attachments}">
+      📎 Attached Files:
+      <ul>
+        <li th:each="file : ${attachments}" th:text="${file}">report.log</li>
+      </ul>
     </div>
   </div>
 
   <div class="footer">
-    ⚠️ This is a critical system alert. Please do not reply to this email. (noreply@company.com)
+    <p>Thanks & Regards,</p>
+    <p><b>Himanshu Sharma</b><br/>Delhi, India</p>
   </div>
+
 </div>
 </body>
 </html>

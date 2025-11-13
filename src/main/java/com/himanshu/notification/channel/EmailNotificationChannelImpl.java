@@ -30,7 +30,7 @@ public class EmailNotificationChannelImpl implements NotificationChannel {
             Map<String, Object> mailInfo = notificationRequestDTO.data();
             String recipient = (String) mailInfo.get("recipient");
             String subject = (String) mailInfo.get("subject");
-            String templateName = (String) mailInfo.getOrDefault("template", "info_template");
+            String templateName = (String) mailInfo.getOrDefault("template", "critical_template");
 
             // Prepare Thymeleaf variables
             Context context = new Context();
