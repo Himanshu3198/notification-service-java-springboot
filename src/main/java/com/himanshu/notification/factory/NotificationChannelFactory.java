@@ -3,6 +3,7 @@ package com.himanshu.notification.factory;
 import com.himanshu.notification.channel.EmailNotificationChannelImpl;
 import com.himanshu.notification.channel.NotificationChannel;
 import com.himanshu.notification.model.ChannelType;
+import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.List;

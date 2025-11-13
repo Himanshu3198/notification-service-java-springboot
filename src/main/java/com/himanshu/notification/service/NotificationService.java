@@ -3,6 +3,7 @@ package com.himanshu.notification.service;
 import com.himanshu.notification.channel.NotificationChannel;
 import com.himanshu.notification.factory.NotificationChannelFactory;
 import com.himanshu.notification.model.NotificationRequestDTO;
+import org.springframework.stereotype.Service;
 
 @Service
 public class NotificationService {
