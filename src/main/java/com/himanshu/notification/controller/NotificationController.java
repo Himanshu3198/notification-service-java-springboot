@@ -18,10 +18,20 @@ public class NotificationController {
         this.service = service;
     }
 
-    @PostMapping
+    @PostMapping("/send")
     public ResponseEntity<String> sendNotification(@RequestBody NotificationRequestDTO request) {
         service.sendNotification(request);
         return ResponseEntity.ok("Notification sent successfully!");
+    }
+
+    @PostMapping("/webhook")
+
+    public ResponseEntity<String> receiverController(@RequestBody NotificationRequestDTO requestDTO){
+
+
+        System.out.println("Message Received");
+        System.out.println("from consumer: "+requestDTO.toString());
+        return ResponseEntity.ok("Message processed: "+requestDTO.toString());
     }
 
 }
